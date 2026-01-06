@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>State Details</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h1 id="stateName"></h1>
+  <img id="stateImg" width="100%">
+  <p id="stateDesc"></p>
+
+  <h3>Culture</h3>
+  <ul id="stateCulture"></ul>
+
+  <h3>Food</h3>
+  <ul id="stateFood"></ul>
+
+  <h3>Temples</h3>
+  <ul id="stateTemples"></ul>
+
+  <h3>Tourist Places</h3>
+  <ul id="stateTourist"></ul>
+</div>
+<script>
+const states = [
+  {
+    id: 1,
+    name: "Telangana",
+    image: "images/ts.png",
+    description: "Known for historic forts and rich Deccan culture.",
+    culture: ["Bathukamma", "Bonalu"],
+    food: ["Hyderabadi Biryani", "Sarva Pindi"],
+    temples: ["Bhadrachalam", "Chilkur Balaji"],
+    tourist: ["Charminar", "Golconda Fort"]
+  },
+  {
+    id: 2,
+    name: "Andhra Pradesh",
+    image: "images/ap.png",
+    description: "Famous for temples, coastline, and classical arts.",
+    culture: ["Kuchipudi", "Ugadi"],
+    food: ["Pulihora", "Gongura"],
+    temples: ["Tirupati", "Srisailam"],
+    tourist: ["Araku Valley", "RK Beach"]
+  },
+  {
+    id: 3,
+    name: "Tamil Nadu",
+    image: "images/tamil.png",
+    description: "Land of ancient temples and Dravidian architecture.",
+    culture: ["Bharatanatyam", "Pongal"],
+    food: ["Dosa", "Idli"],
+    temples: ["Meenakshi Temple", "Brihadeeswarar"],
+    tourist: ["Ooty", "Mahabalipuram"]
+  },
+  {
+    id: 4,
+    name: "Kerala",
+    image: "images/ke.png",
+    description: "God’s Own Country with backwaters and greenery.",
+    culture: ["Kathakali", "Onam"],
+    food: ["Sadya", "Appam"],
+    temples: ["Guruvayur", "Padmanabhaswamy"],
+    tourist: ["Munnar", "Alappuzha"]
+  },
+  {
+    id: 5,
+    name: "Uttar Pradesh",
+    image: "images/up.png",
+    description: "Heartland of Indian history and spirituality.",
+    culture: ["Kathak", "Kumbh Mela"],
+    food: ["Petha", "Kachori"],
+    temples: ["Kashi Vishwanath", "Mathura"],
+    tourist: ["Taj Mahal", "Agra Fort"]
+  },
+  {
+    id: 6,
+    name: "Rajasthan",
+    image: "images/raj.png",
+    description: "Land of deserts, forts, and royal heritage.",
+    culture: ["Ghoomar", "Kalbelia"],
+    food: ["Dal Baati Churma", "Ghewar"],
+    temples: ["Dilwara Temples"],
+    tourist: ["Jaipur", "Jaisalmer"]
+  },
+  {
+    id: 7,
+    name: "Punjab",
+    image: "images/punjab.png",
+    description: "Known for farming, bravery, and festivals.",
+    culture: ["Bhangra", "Lohri"],
+    food: ["Makki di Roti", "Sarson da Saag"],
+    temples: ["Golden Temple"],
+    tourist: ["Amritsar", "Wagah Border"]
+  },
+  {
+    id: 8,
+    name: "Bihar",
+    image: "images/bihar.png",
+    description: "Birthplace of Buddhism and ancient learning.",
+    culture: ["Chhath Puja"],
+    food: ["Litti Chokha"],
+    temples: ["Mahabodhi Temple"],
+    tourist: ["Bodh Gaya", "Nalanda"]
+  },
+  {
+    id: 9,
+    name: "Jharkhand",
+    image: "images/harkhand.png",
+    description: "Rich in forests, waterfalls, and tribal culture.",
+    culture: ["Sarhul"],
+    food: ["Dhuska"],
+    temples: ["Baidyanath Dham"],
+    tourist: ["Hundru Falls"]
+  },
+  {
+    id: 10,
+    name: "Delhi",
+    image: "images/delhi.png",
+    description: "Capital city blending history and modernity.",
+    culture: ["Festivals of India"],
+    food: ["Chaat", "Paratha"],
+    temples: ["Akshardham"],
+    tourist: ["Red Fort", "India Gate"]
+  },
+  {
+    id: 11,
+    name: "Jammu & Kashmir",
+    image: "images/kashmir.png",
+    description: "Paradise on Earth with mountains and valleys.",
+    culture: ["Kashmiri Folk"],
+    food: ["Rogan Josh"],
+    temples: ["Amarnath"],
+    tourist: ["Dal Lake", "Gulmarg"]
+  },
+  {
+    id: 12,
+    name: "Uttarakhand",
+    image: "images/uttarkand.png",
+    description: "Land of gods and Himalayan beauty.",
+    culture: ["Garhwali Folk"],
+    food: ["Kafuli"],
+    temples: ["Kedarnath", "Badrinath"],
+    tourist: ["Rishikesh", "Nainital"]
+  },
+  {
+    id: 13,
+    name: "Sikkim",
+    image: "images/sikkim.png",
+    description: "Peaceful Himalayan state with monasteries.",
+    culture: ["Buddhist Festivals"],
+    food: ["Momos"],
+    temples: ["Rumtek Monastery"],
+    tourist: ["Gangtok", "Tsomgo Lake"]
+  }
+];
+
+const params = new URLSearchParams(window.location.search);
+const id = parseInt(params.get("id"));
+const state = states.find(s => s.id === id);
+
+if (!state) {
+  document.body.innerHTML = "<h2>State not found</h2>";
+} else {
+  document.getElementById("stateName").innerText = state.name;
+  document.getElementById("stateImg").src = state.image;
+  document.getElementById("stateDesc").innerText = state.description;
+
+  const populateList = (id, items) => {
+    const ul = document.getElementById(id);
+    items.forEach(item => {
+      const li = document.createElement("li");
+      li.innerText = item;
+      ul.appendChild(li);
+    });
+  };
+
+  populateList("stateCulture", state.culture);
+  populateList("stateFood", state.food);
+  populateList("stateTemples", state.temples);
+  populateList("stateTourist", state.tourist);
+}
+</script>
+
+</body>
+</html>

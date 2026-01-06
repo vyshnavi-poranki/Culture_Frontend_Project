@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>Indian Heritage & Culture Guide</h2>
+
+  <input type="text" placeholder="Username" id="username">
+  <input type="password" placeholder="Password" id="password">
+  <button onclick="login()">Login</button>
+</div>
+
+<script>
+function login(){
+  const username = document.getElementById("username").value;
+  const password = document.getElementById("password").value;
+
+  if(username === "user" && password === "123"){
+    window.location.href = "states.html";
+  } else {
+    alert("Invalid Login! Use username: user, password: 123");
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Select State</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2 style="text-align:center">Select a State</h2>
+
+<div class="grid" id="stateGrid"></div>
+
+<script>
+const states = [
+  {
+    id: 1,
+    name: "Telangana",
+    image: "images/ts.png",
+    description: "Known for historic forts and rich Deccan culture.",
+    culture: ["Bathukamma", "Bonalu"],
+    food: ["Hyderabadi Biryani", "Sarva Pindi"],
+    temples: ["Bhadrachalam", "Chilkur Balaji"],
+    tourist: ["Charminar", "Golconda Fort"]
+  },
+  {
+    id: 2,
+    name: "Andhra Pradesh",
+    image: "images/ap.png",
+    description: "Famous for temples, coastline, and classical arts.",
+    culture: ["Kuchipudi", "Ugadi"],
+    food: ["Pulihora", "Gongura"],
+    temples: ["Tirupati", "Srisailam"],
+    tourist: ["Araku Valley", "RK Beach"]
+  },
+  {
+    id: 3,
+    name: "Tamil Nadu",
+    image: "images/tamil.png",
+    description: "Land of ancient temples and Dravidian architecture.",
+    culture: ["Bharatanatyam", "Pongal"],
+    food: ["Dosa", "Idli"],
+    temples: ["Meenakshi Temple", "Brihadeeswarar"],
+    tourist: ["Ooty", "Mahabalipuram"]
+  },
+  {
+    id: 4,
+    name: "Kerala",
+    image: "images/ke.png",
+    description: "God’s Own Country with backwaters and greenery.",
+    culture: ["Kathakali", "Onam"],
+    food: ["Sadya", "Appam"],
+    temples: ["Guruvayur", "Padmanabhaswamy"],
+    tourist: ["Munnar", "Alappuzha"]
+  },
+  {
+    id: 5,
+    name: "Uttar Pradesh",
+    image: "images/up.png",
+    description: "Heartland of Indian history and spirituality.",
+    culture: ["Kathak", "Kumbh Mela"],
+    food: ["Petha", "Kachori"],
+    temples: ["Kashi Vishwanath", "Mathura"],
+    tourist: ["Taj Mahal", "Agra Fort"]
+  },
+  {
+    id: 6,
+    name: "Rajasthan",
+    image: "images/raj.png",
+    description: "Land of deserts, forts, and royal heritage.",
+    culture: ["Ghoomar", "Kalbelia"],
+    food: ["Dal Baati Churma", "Ghewar"],
+    temples: ["Dilwara Temples"],
+    tourist: ["Jaipur", "Jaisalmer"]
+  },
+  {
+    id: 7,
+    name: "Punjab",
+    image: "images/punjab.png",
+    description: "Known for farming, bravery, and festivals.",
+    culture: ["Bhangra", "Lohri"],
+    food: ["Makki di Roti", "Sarson da Saag"],
+    temples: ["Golden Temple"],
+    tourist: ["Amritsar", "Wagah Border"]
+  },
+  {
+    id: 8,
+    name: "Bihar",
+    image: "images/bihar.png",
+    description: "Birthplace of Buddhism and ancient learning.",
+    culture: ["Chhath Puja"],
+    food: ["Litti Chokha"],
+    temples: ["Mahabodhi Temple"],
+    tourist: ["Bodh Gaya", "Nalanda"]
+  },
+  {
+    id: 9,
+    name: "Jharkhand",
+    image: "images/harkhand.png",
+    description: "Rich in forests, waterfalls, and tribal culture.",
+    culture: ["Sarhul"],
+    food: ["Dhuska"],
+    temples: ["Baidyanath Dham"],
+    tourist: ["Hundru Falls"]
+  },
+  {
+    id: 10,
+    name: "Delhi",
+    image: "images/delhi.png",
+    description: "Capital city blending history and modernity.",
+    culture: ["Festivals of India"],
+    food: ["Chaat", "Paratha"],
+    temples: ["Akshardham"],
+    tourist: ["Red Fort", "India Gate"]
+  },
+  {
+    id: 11,
+    name: "Jammu & Kashmir",
+    image: "images/kashmir.png",
+    description: "Paradise on Earth with mountains and valleys.",
+    culture: ["Kashmiri Folk"],
+    food: ["Rogan Josh"],
+    temples: ["Amarnath"],
+    tourist: ["Dal Lake", "Gulmarg"]
+  },
+  {
+    id: 12,
+    name: "Uttarakhand",
+    image: "images/uttarkand.png",
+    description: "Land of gods and Himalayan beauty.",
+    culture: ["Garhwali Folk"],
+    food: ["Kafuli"],
+    temples: ["Kedarnath", "Badrinath"],
+    tourist: ["Rishikesh", "Nainital"]
+  },
+  {
+    id: 13,
+    name: "Sikkim",
+    image: "images/sikkim.png",
+    description: "Peaceful Himalayan state with monasteries.",
+    culture: ["Buddhist Festivals"],
+    food: ["Momos"],
+    temples: ["Rumtek Monastery"],
+    tourist: ["Gangtok", "Tsomgo Lake"]
+  }
+];
+
+const grid = document.getElementById("stateGrid");
+
+states.forEach(s => {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.onclick = () => window.location.href = `state.html?id=${s.id}`;
+  card.innerHTML = `
+    <img src="${s.image}" alt="${s.name}">
+    <h3>${s.name}</h3>
+  `;
+  grid.appendChild(card);
+});
+</script>
+
+
+</body>
+</html>
+
